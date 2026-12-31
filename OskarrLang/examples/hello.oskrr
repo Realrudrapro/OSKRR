@@ -1,0 +1,18 @@
+# Hello World + GUI button
+print("Hello, World!")
+
+let win = gui.window("Hello OskarrLang", 320, 180)
+let message = gui.label(win, "What's your name?")
+let name_box = gui.input(win, "")
+
+func greet()
+    let name = trim(gui.get(name_box))
+    if name == ""
+        name = "World"
+    end
+    gui.set(message, "Hello, " + name + "!")
+end
+
+gui.button(win, "Greet me", greet)
+gui.on_enter(name_box, greet)
+gui.run()

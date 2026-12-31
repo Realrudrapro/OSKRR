@@ -1,0 +1,51 @@
+{
+  "name": "OskarrLang",
+  "scopeName": "source.oskarr",
+  "fileTypes": ["oskrr"],
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#string" },
+    { "name": "constant.numeric.oskarr", "match": "\\b\\d+(\\.\\d+)?\\b" },
+    {
+      "match": "\\b(func)\\s+([A-Za-z_]\\w*)",
+      "captures": {
+        "1": { "name": "storage.type.function.oskarr" },
+        "2": { "name": "entity.name.function.oskarr" }
+      }
+    },
+    {
+      "match": "\\b(gui)(\\.)(window|row|label|button|input|get|set|style|on_click|on_enter|alert|close|run)\\b",
+      "captures": {
+        "1": { "name": "support.class.gui.oskarr" },
+        "2": { "name": "punctuation.accessor.oskarr" },
+        "3": { "name": "support.function.gui.oskarr" }
+      }
+    },
+    { "name": "keyword.control.oskarr", "match": "\\b(if|elif|else|end|while|for|in|return|break|continue)\\b" },
+    { "name": "storage.type.oskarr", "match": "\\b(let|func)\\b" },
+    { "name": "keyword.operator.word.oskarr", "match": "\\b(and|or|not)\\b" },
+    { "name": "constant.language.oskarr", "match": "\\b(true|false|nil|pi)\\b" },
+    { "name": "support.function.builtin.oskarr", "match": "(?<!\\.)\\b(print|ask|str|num|int|bool|type|is_number|abs|floor|ceil|sqrt|sin|cos|round|min|max|sum|random|randint|choice|upper|lower|trim|split|replace|starts_with|ends_with|join|len|range|push|pop|insert|remove|find|slice|sort|reverse|map|filter|keys|values|has|read_file|write_file|sleep|clock)(?=\\s*\\()" },
+    { "name": "entity.name.function.call.oskarr", "match": "\\b[A-Za-z_]\\w*(?=\\s*\\()" },
+    { "name": "keyword.operator.oskarr", "match": "\\*\\*|//|==|!=|<=|>=|\\+=|-=|\\*=|/=|[+\\-*/%=<>]" }
+  ],
+  "repository": {
+    "comment": { "name": "comment.line.number-sign.oskarr", "match": "#.*$" },
+    "string": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.oskarr",
+          "begin": "\"",
+          "end": "\"|$",
+          "patterns": [{ "name": "constant.character.escape.oskarr", "match": "\\\\." }]
+        },
+        {
+          "name": "string.quoted.single.oskarr",
+          "begin": "'",
+          "end": "'|$",
+          "patterns": [{ "name": "constant.character.escape.oskarr", "match": "\\\\." }]
+        }
+      ]
+    }
+  }
+}

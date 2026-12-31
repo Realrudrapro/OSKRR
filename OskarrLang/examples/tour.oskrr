@@ -1,0 +1,42 @@
+# A tour of the core language (console only)
+let name = "Oskarr"
+let version = 1.0
+let ready = true
+print("Welcome to", name, version, ready)
+
+let langs = ["Python", "Lua", "Ruby"]
+push(langs, name)
+for i, lang in langs
+    print(str(i + 1) + ". " + upper(lang))
+end
+
+let person = {"name": "Ada", "age": 36}
+person["age"] += 1
+for key, value in person
+    print(key, "=", value)
+end
+
+func factorial(n)
+    if n <= 1
+        return 1
+    end
+    return n * factorial(n - 1)
+end
+print("5! =", factorial(5))
+
+let n = 0
+while true
+    n += 1
+    if n % 2 == 0
+        continue
+    elif n > 7
+        break
+    end
+    print("odd:", n)
+end
+
+let squares = map(range(1, 6), func(x)
+    return x * x
+end)
+print(squares, "sum =", sum(squares), "root =", round(sqrt(sum(squares)), 2))
+print(join(split("a,b,c", ","), " | "))

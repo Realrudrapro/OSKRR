@@ -1,0 +1,32 @@
+# A small adding and multiplying calculator
+let win = gui.window("Calculator", 380, 200)
+let row = gui.row(win)
+let first = gui.input(row, "6")
+let second = gui.input(row, "7")
+gui.style(first, {"width": 10})
+gui.style(second, {"width": 10})
+let result = gui.label(win, "Result: ")
+gui.style(result, {"size": 16, "color": "#1d4ed8"})
+
+func calculate(operation)
+    let a = gui.get(first)
+    let b = gui.get(second)
+    if not is_number(a) or not is_number(b)
+        gui.alert("Oops", "Please type two numbers.")
+        return
+    end
+    gui.set(result, "Result: " + str(operation(num(a), num(b))))
+end
+
+let buttons = gui.row(win)
+gui.button(buttons, "Add", func()
+    calculate(func(x, y)
+        return x + y
+    end)
+end)
+gui.button(buttons, "Multiply", func()
+    calculate(func(x, y)
+        return x * y
+    end)
+end)
+gui.run()

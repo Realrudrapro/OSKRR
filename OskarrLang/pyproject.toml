@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oskarrlang"
+version = "1.0.0"
+description = "OskarrLang: a small scripting language with built-in GUI support"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = []
+
+[project.scripts]
+oskarr = "oskarrlang.cli:main"
+
+[tool.setuptools]
+packages = ["oskarrlang"]
